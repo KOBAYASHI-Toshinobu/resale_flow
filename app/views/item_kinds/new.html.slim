@@ -1,8 +1,14 @@
-content_for :title, "New item kind"
+content_for :title, "新規商品種別作成"
 
-.md:w-2/3.w-full
-  h1.font-bold.text-4xl New item kind
+.w-full.px-4.sm:px-6.lg:px-8.py-8
+  .sm:flex.sm:items-center
+    .sm:flex-auto
+      h1.text-2xl.font-semibold.leading-6.text-gray-900 新規商品種別作成
+      p.mt-2.text-sm.text-gray-700 新しい商品種別を作成します。
 
-  = render "form", item_kind: @item_kind
+  .mt-6
+    .md:w-2/3.w-full
+      = render "form", item_kind: @item_kind
 
-  = link_to "Back to item kinds", item_category_item_kinds_path(@item_category || ItemCategory.first), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium"
+  .mt-6
+    = link_to "一覧に戻る", item_category_item_kinds_path(@item_category || ItemCategory.first), class: "inline-block rounded-md px-3 py-2 bg-gray-100 hover:bg-gray-50 text-sm font-medium"
