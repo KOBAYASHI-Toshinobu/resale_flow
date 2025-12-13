@@ -1,0 +1,9 @@
+{
+  id: @item_kind.id,
+  item_category_id: @item_kind.item_category_id,
+  name: @item_kind.name,
+  note: @item_kind.note,
+  order_num: @item_kind.order_num,
+  created_at: @item_kind.created_at,
+  updated_at: @item_kind.updated_at
+}

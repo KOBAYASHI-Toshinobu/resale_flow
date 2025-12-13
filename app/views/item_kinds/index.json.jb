@@ -1,0 +1,10 @@
+@item_kinds.map do |item_kind|
+  {
+    id: item_kind.id,
+    item_category_id: item_kind.item_category_id,
+    name: item_kind.name,
+    note: item_kind.note,
+    order_num: item_kind.order_num,
+    url: item_category_item_kind_url(item_kind.item_category, item_kind, format: :json)
+  }
+end

@@ -1,0 +1,27 @@
+require 'rails_helper'
+
+RSpec.describe "item_kinds/new", type: :view do
+  before(:each) do
+    assign(:item_kind, ItemKind.new(
+      item_category: nil,
+      name: "MyString",
+      note: "MyText",
+      order_num: 1
+    ))
+  end
+
+  it "renders new item_kind form" do
+    render
+
+    assert_select "form[action=?][method=?]", item_kinds_path, "post" do
+
+      assert_select "input[name=?]", "item_kind[item_category_id]"
+
+      assert_select "input[name=?]", "item_kind[name]"
+
+      assert_select "textarea[name=?]", "item_kind[note]"
+
+      assert_select "input[name=?]", "item_kind[order_num]"
+    end
+  end
+end

@@ -1,0 +1,2 @@
+module ItemKindsHelper
+end
