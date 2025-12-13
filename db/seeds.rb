@@ -7,3 +7,11 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+begin
+	require "seed-fu"
+rescue LoadError
+	warn "seed_fu not available. Run `bundle install` to install it."
+else
+	SeedFu.seed
+end

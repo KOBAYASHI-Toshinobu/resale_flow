@@ -21,11 +21,11 @@ default: &default
   username: postgres
   password: postgres
   port: 5432
+  host: postgres
 
 development:
   <<: *default
   database: resale_flow_development
-  host: postgres
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
