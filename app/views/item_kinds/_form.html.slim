@@ -1,0 +1,26 @@
+= form_with model: [@item_category, item_kind], class: "contents" do |form|
+  - if item_kind.errors.any?
+    #error_explanation.bg-red-50.text-red-500.px-3.py-2.font-medium.rounded-md.mt-3
+      h2= pluralize(item_kind.errors.count, "error") + " prohibited this item_kind from being saved:"
+      ul.list-disc.ml-6
+        - item_kind.errors.each do |error|
+          li= error.full_message
+
+  .my-5
+    = form.label :item_category_id
+    = form.collection_select :item_category_id, ItemCategory.active.order(:order_num), :id, :name, { prompt: true }, { class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": item_kind.errors[:item_category_id].none?, "border-red-400 focus:outline-red-600": item_kind.errors[:item_category_id].any?}] }
+
+  .my-5
+    = form.label :name
+    = form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": item_kind.errors[:name].none?, "border-red-400 focus:outline-red-600": item_kind.errors[:name].any?}]
+
+  .my-5
+    = form.label :note
+    = form.textarea :note, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": item_kind.errors[:note].none?, "border-red-400 focus:outline-red-600": item_kind.errors[:note].any?}]
+
+  .my-5
+    = form.label :order_num
+    = form.number_field :order_num, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": item_kind.errors[:order_num].none?, "border-red-400 focus:outline-red-600": item_kind.errors[:order_num].any?}]
+
+  .inline
+    = form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer"

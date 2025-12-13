@@ -1,0 +1,10 @@
+- content_for :title, "商品カテゴリ編集"
+
+.mx-auto.max-w-2xl.px-4.py-8.sm:px-6.lg:px-8
+  .md:flex.md:items-center.md:justify-between.mb-8
+    .min-w-0.flex-1
+      h2.text-2xl.font-bold.leading-7.text-gray-900.sm:truncate.sm:text-3xl.sm:tracking-tight 商品カテゴリ編集
+
+  .bg-white.shadow.sm:rounded-lg
+    .px-4.py-5.sm:p-6
+      = render "form", item_category: @item_category

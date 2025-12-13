@@ -1,0 +1,8 @@
+content_for :title, "New item kind"
+
+.md:w-2/3.w-full
+  h1.font-bold.text-4xl New item kind
+
+  = render "form", item_kind: @item_kind
+
+  = link_to "Back to item kinds", item_category_item_kinds_path(@item_category || ItemCategory.first), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium"

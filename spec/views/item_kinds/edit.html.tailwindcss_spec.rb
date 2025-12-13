@@ -2,8 +2,9 @@ require 'rails_helper'
 
 RSpec.describe "item_kinds/edit", type: :view do
   let(:item_kind) {
+    category = ItemCategory.create!(name: 'カテゴリ', order_num: 1)
     ItemKind.create!(
-      item_category: nil,
+      item_category: category,
       name: "MyString",
       note: "MyText",
       order_num: 1
@@ -12,14 +13,13 @@ RSpec.describe "item_kinds/edit", type: :view do
 
   before(:each) do
     assign(:item_kind, item_kind)
+    assign(:item_category, item_kind.item_category)
   end
 
   it "renders the edit item_kind form" do
     render
 
-    assert_select "form[action=?][method=?]", item_kind_path(item_kind), "post" do
-
-      assert_select "input[name=?]", "item_kind[item_category_id]"
+    assert_select "form[action=?][method=?]", item_category_item_kind_path(item_kind.item_category, item_kind), "post" do
 
       assert_select "input[name=?]", "item_kind[name]"
 

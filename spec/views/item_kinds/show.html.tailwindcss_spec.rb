@@ -2,8 +2,9 @@ require 'rails_helper'
 
 RSpec.describe "item_kinds/show", type: :view do
   before(:each) do
+    category = ItemCategory.create!(name: 'カテゴリ', order_num: 1)
     assign(:item_kind, ItemKind.create!(
-      item_category: nil,
+      item_category: category,
       name: "Name",
       note: "MyText",
       order_num: 2
