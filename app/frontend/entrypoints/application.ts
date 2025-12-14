@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 // To see this message, add the following to the `<head>` section in your
 // views/layouts/application.html.erb
 //
@@ -14,9 +16,18 @@ console.log('Vite ⚡️ Rails')
 console.log('Visit the guide for more information: ', 'https://vite-ruby.netlify.app/guide/rails')
 
 // Example: Load Rails libraries in Vite.
-//
-// import * as Turbo from '@hotwired/turbo'
-// Turbo.start()
+
+import * as Turbo from '@hotwired/turbo';
+Turbo.start()
+// Stimulus
+import { Application } from "@hotwired/stimulus"
+const application = Application.start()
+
+// ネストしたコントローラーも認識するためのヘルパーを使用して登録
+import { registerControllers } from 'stimulus-vite-helpers'
+const controllers = import.meta.glob('../**/*_controller.(ts|js)', { eager: true })
+registerControllers(application, controllers)
+
 //
 // import ActiveStorage from '@rails/activestorage'
 // ActiveStorage.start()
@@ -26,21 +37,3 @@ console.log('Visit the guide for more information: ', 'https://vite-ruby.netlify
 
 // Example: Import a stylesheet in app/frontend/index.css
 // import '~/index.css'
-
-// @ts-ignore: Type declarations for '@hotwired/turbo' not found
-import * as Turbo from '@hotwired/turbo';
-Turbo.start()
-// Stimulus
-import { Application } from "@hotwired/stimulus"
-// import { registerControllers } from 'stimulus-vite-helpers';
-
-const stimulusApp = Application.start();
-
-// auto-register controllers from app/frontend/controllers
-const modules = import.meta.glob('../controllers/**/*_controller.(ts|js)', { eager: true })
-Object.entries(modules).forEach(([path, module]) => {
-	// filename like '../controllers/dropdown_controller.ts' -> dropdown
-	const name = path.split('/').pop()!.replace(/_controller\.(ts|js)$/, '')
-	// @ts-ignore
-	stimulusApp.register(name.replaceAll("_", "-"), module.default)
-})
