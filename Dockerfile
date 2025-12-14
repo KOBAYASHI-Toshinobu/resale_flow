@@ -28,7 +28,12 @@ RUN apt-get update -qq && \
     libatk-bridge2.0-0 \
     libgtk-3-0 \
     libgbm1 \
+    tmux \
     && rm -rf /var/lib/apt/lists/*
+
+# # Install Overmind
+# RUN curl -fsSL -o /usr/local/bin/overmind https://github.com/DarthSim/overmind/releases/download/v2.5.1/overmind-v2.5.1-linux-amd64.gz && \
+#     chmod +x /usr/local/bin/overmind
 
 # Node.js 22のインストール
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \

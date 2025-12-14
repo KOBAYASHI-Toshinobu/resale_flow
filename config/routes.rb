@@ -5,6 +5,8 @@ Rails.application.routes.draw do
     end
   end
 
+  # Note: controllers will use Current.tenant; you may pass subdomain in params or set X-Subdomain header for requests during development.
+
   # resources :item_kinds, only: [] do
   #   resource :item_attribute_definition, only: [:show, :new, :create, :edit, :update, :destroy]
   # end

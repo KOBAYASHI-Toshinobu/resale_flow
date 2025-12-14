@@ -1,5 +1,8 @@
+tenant = Tenant.find_by(subdomain: "demo1")
+
 ItemAttributeValue.seed(:item_id, :item_attribute_definition_id,
   {
+    tenant: tenant,
     item: Item.find_by(item_no: "LAPPC-001"),
     item_attribute_definition: Item.find_by(item_no: "LAPPC-001").item_kind.item_attribute_definition,
     properties: [
@@ -11,6 +14,7 @@ ItemAttributeValue.seed(:item_id, :item_attribute_definition_id,
     ]
   },
   {
+    tenant: tenant,
     item: Item.find_by(item_no: "DTPC-001"),
     item_attribute_definition: Item.find_by(item_no: "DTPC-001").item_kind.item_attribute_definition,
     properties: [
@@ -22,6 +26,7 @@ ItemAttributeValue.seed(:item_id, :item_attribute_definition_id,
     ]
   },
   {
+    tenant: tenant,
     item: Item.find_by(item_no: "KB-001"),
     item_attribute_definition: Item.find_by(item_no: "KB-001").item_kind.item_attribute_definition,
     properties: [

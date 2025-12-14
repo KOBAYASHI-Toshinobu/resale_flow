@@ -19,8 +19,9 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
     t.datetime "deleted_at"
     t.bigint "item_kind_id", null: false
     t.jsonb "properties", default: {}
+    t.uuid "tenant_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["item_kind_id"], name: "index_item_attribute_definitions_on_item_kind_id", unique: true
+    t.index ["tenant_id", "item_kind_id"], name: "index_item_attribute_definitions_on_tenant_id_and_item_kind_id", unique: true
   end
 
   create_table "item_attribute_values", force: :cascade do |t|
@@ -28,6 +29,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
     t.bigint "item_attribute_definition_id", null: false
     t.bigint "item_id", null: false
     t.jsonb "properties", default: {}, null: false
+    t.uuid "tenant_id", null: false
     t.datetime "updated_at", null: false
     t.index ["item_attribute_definition_id"], name: "index_item_attribute_values_on_item_attribute_definition_id"
     t.index ["item_id"], name: "index_item_attribute_values_on_item_id"
@@ -39,9 +41,10 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
     t.string "name", limit: 20, null: false
     t.text "note"
     t.integer "order_num", default: 0, null: false
+    t.uuid "tenant_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["name"], name: "index_item_categories_on_name", unique: true
     t.index ["order_num"], name: "index_item_categories_on_order_num"
+    t.index ["tenant_id", "name"], name: "index_item_categories_on_tenant_id_and_name", unique: true
   end
 
   create_table "item_kinds", force: :cascade do |t|
@@ -51,10 +54,11 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
     t.string "name", limit: 20, null: false
     t.text "note"
     t.integer "order_num", default: 0, null: false
+    t.uuid "tenant_id", null: false
     t.datetime "updated_at", null: false
     t.index ["item_category_id"], name: "index_item_kinds_on_item_category_id"
-    t.index ["name"], name: "index_item_kinds_on_name", unique: true
     t.index ["order_num"], name: "index_item_kinds_on_order_num"
+    t.index ["tenant_id", "name"], name: "index_item_kinds_on_tenant_id_and_name", unique: true
   end
 
   create_table "items", force: :cascade do |t|
@@ -62,10 +66,21 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
     t.bigint "item_kind_id", null: false
     t.string "item_no", limit: 30, null: false
     t.string "name"
+    t.uuid "tenant_id", null: false
     t.datetime "updated_at", null: false
     t.index ["item_kind_id"], name: "index_items_on_item_kind_id"
-    t.index ["item_no"], name: "index_items_on_item_no", unique: true
     t.index ["name"], name: "index_items_on_name"
+    t.index ["tenant_id", "item_no"], name: "index_items_on_tenant_id_and_item_no", unique: true
+  end
+
+  create_table "tenants", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "external_id"
+    t.string "name", null: false
+    t.string "subdomain"
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tenants_on_name", unique: true
+    t.index ["subdomain"], name: "index_tenants_on_subdomain", unique: true
   end
 
   add_foreign_key "item_attribute_values", "item_attribute_definitions"

@@ -28,7 +28,8 @@ services:
     build: .
     container_name: web
     # command: bash -c "rm -f tmp/pids/server.pid && bundle install && bundle exec rails server -b 0.0.0.0"
-    command: bash -c "rm -f tmp/pids/server.pid && bundle install && ./bin/dev"
+    # command: bash -c "rm -f tmp/pids/server.pid && bundle install && rm -f .overmind.sock && ./bin/dev"
+    command: bash -c "rm -f tmp/pids/server.pid && bundle install && rm -f .overmind.sock && overmind start -f Procfile.dev"
     volumes:
       - .:/app
       - bundle_cache:/usr/local/bundle
@@ -42,7 +43,7 @@ services:
       - postgres
       - mailcatcher
     stdin_open: true
-    tty: true
+    # tty: true
 
   mailcatcher:
     image: sj26/mailcatcher:latest
@@ -50,6 +51,19 @@ services:
     ports:
       - "1080:1080"  # Web UI
       - "1025:1025"  # SMTP
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:latest
+    container_name: resale_flow_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - web
     restart: unless-stopped
 
 volumes:

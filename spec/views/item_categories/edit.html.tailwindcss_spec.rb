@@ -1,8 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe "item_categories/edit", type: :view do
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
   let(:item_category) {
-    ItemCategory.create!(
+    create(:item_category,
       name: "MyString",
       note: "MyText",
       order_num: 1

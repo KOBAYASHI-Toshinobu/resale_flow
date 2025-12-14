@@ -67,4 +67,17 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+  config.include FactoryBot::Syntax::Methods
 end
+
+# # Set a test tenant for each example so tenant-required models get assigned
+# # リクエストスペックはスレッドが別になるので、Current.tenantではなくリクエストヘッダーなどで渡す必要あり
+# RSpec.configure do |config|
+#   config.before(:each) do
+#     Current.tenant = Tenant.first || create(:tenant)
+#   end
+
+#   config.after(:each) do
+#     Current.reset
+#   end
+# end

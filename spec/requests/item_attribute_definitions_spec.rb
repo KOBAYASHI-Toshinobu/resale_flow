@@ -1,11 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe "/item_attribute_definitions", type: :request do
-  let(:category) { ItemCategory.create!(name: 'テストカテゴリ', order_num: 1) }
-  let(:item_kind) { ItemKind.create!(name: 'テスト種別', item_category: category, order_num: 1) }
+  let!(:tenant) { create(:tenant) }
+  let(:category) { create(:item_category, tenant: tenant, name: 'テストカテゴリ', order_num: 1) }
+  let(:item_kind) { create(:item_kind, tenant: tenant, name: 'テスト種別', item_category: category, order_num: 1) }
 
   let(:valid_attributes) {
     {
+      tenant: tenant,
       properties: [
         { name: '色', type: 'string' },
         { name: 'サイズ', type: 'select', options_text: 'S,M,L,XL' },
@@ -16,6 +18,7 @@ RSpec.describe "/item_attribute_definitions", type: :request do
 
   let(:invalid_attributes) {
     {
+      tenant: tenant,
       properties: [
         { name: '', type: 'invalid_type' },
         { name: 'test', type: 'select', options_text: '' }  # select without options
@@ -28,7 +31,7 @@ RSpec.describe "/item_attribute_definitions", type: :request do
       definition = item_kind.item_attribute_definition.tap { |definition| definition.update!(
         properties: [{ name: '色', type: 'string' }]
       )}
-      get item_category_item_kind_item_attribute_definition_url(category, item_kind)
+      get item_category_item_kind_item_attribute_definition_url(category, item_kind), headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end

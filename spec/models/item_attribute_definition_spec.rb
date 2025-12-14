@@ -1,8 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe ItemAttributeDefinition, type: :model do
-  let(:category) { ItemCategory.create!(name: 'テストカテゴリ', order_num: 1) }
-  let(:kind) { ItemKind.create!(name: 'テスト種別', item_category: category, order_num: 1) }
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
+  let(:category) { create(:item_category, name: 'テストカテゴリ', order_num: 1) }
+  let(:kind) { create(:item_kind, name: 'テスト種別', item_category: category, order_num: 1) }
 
   describe 'associations' do
     it 'belongs to item_kind' do

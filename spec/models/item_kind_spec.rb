@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe ItemKind, type: :model do
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
   let(:category) { ItemCategory.create!(name: 'テストカテゴリ', order_num: 1) }
 
   describe 'associations' do

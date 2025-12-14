@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "item_kinds/new", type: :view do
-  let(:category) { ItemCategory.create!(name: 'カテゴリ', order_num: 1) }
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
+  let(:category) { create(:item_category, name: 'カテゴリ', order_num: 1) }
 
   before(:each) do
     assign(:item_category, category)

@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe ItemCategory, type: :model do
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
+
   describe 'associations' do
     it 'has many item_kinds' do
       assoc = described_class.reflect_on_association(:item_kinds)

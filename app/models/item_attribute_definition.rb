@@ -1,4 +1,7 @@
 class ItemAttributeDefinition < ApplicationRecord
+  include Tenantable
+  belongs_to :tenant, optional: true
+  default_scope -> { Current.tenant ? where(tenant_id: Current.tenant.id) : all }
   # Associations
   belongs_to :item_kind
   # one-to-one with ItemKind: attributes stored in `properties` JSONB

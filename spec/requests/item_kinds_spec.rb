@@ -13,15 +13,16 @@ require 'rails_helper'
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe "/item_kinds", type: :request do
-  let(:category) { ItemCategory.create!(name: 'カテゴリ', order_num: 1) }
+  let!(:tenant) { create(:tenant) }
+  let(:category) { create(:item_category, tenant: tenant, name: 'カテゴリ', order_num: 1) }
 
   # minimal valid/invalid attributes
   let(:valid_attributes) {
-    { name: 'テスト種別', item_category_id: category.id, order_num: 1 }
+    { tenant: tenant, name: 'テスト種別', item_category_id: category.id, order_num: 1 }
   }
 
   let(:invalid_attributes) {
-    { name: '', item_category_id: nil }
+    { tenant: tenant, name: '', item_category_id: nil }
   }
 
   describe "GET /index" do
@@ -59,12 +60,12 @@ RSpec.describe "/item_kinds", type: :request do
     context "with valid parameters" do
       it "creates a new ItemKind" do
         expect {
-          post item_category_item_kinds_url(category), params: { item_kind: valid_attributes }
+          post item_category_item_kinds_url(category), params: { item_kind: valid_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         }.to change(ItemKind, :count).by(1)
       end
 
       it "redirects to the created item_kind" do
-        post item_category_item_kinds_url(category), params: { item_kind: valid_attributes }
+        post item_category_item_kinds_url(category), params: { item_kind: valid_attributes}, headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to redirect_to(item_category_item_kind_url(category, ItemKind.last))
       end
     end

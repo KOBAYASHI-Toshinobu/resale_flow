@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "item_categories/new", type: :view do
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
+
   before(:each) do
     assign(:item_category, ItemCategory.new(
       name: "MyString",

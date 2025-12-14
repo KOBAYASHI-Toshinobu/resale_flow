@@ -1,14 +1,16 @@
 require 'rails_helper'
 
 RSpec.describe "item_categories/index", type: :view do
+  let!(:tenant) { create(:tenant).tap { |t| Current.tenant = t } }
+
   before(:each) do
     assign(:item_categories, [
-      ItemCategory.create!(
+      create(:item_category,
         name: "Name1",
         note: "MyText",
         order_num: 2
       ),
-      ItemCategory.create!(
+      create(:item_category,
         name: "Name2",
         note: "MyText",
         order_num: 3

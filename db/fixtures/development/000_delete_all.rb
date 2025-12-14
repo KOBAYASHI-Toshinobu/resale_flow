@@ -3,3 +3,4 @@ Item.delete_all
 ItemAttributeDefinition.delete_all
 ItemKind.delete_all
 ItemCategory.delete_all
+Tenant.delete_all

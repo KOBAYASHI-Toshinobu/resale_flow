@@ -3,7 +3,7 @@ class ItemCategoriesController < ApplicationController
 
   # GET /item_categories
   def index
-    @item_categories = ItemCategory.active.order(:order_num)
+    @item_categories = Current.tenant.item_categories.active.order(:order_num)
   end
 
   # GET /item_categories/1
