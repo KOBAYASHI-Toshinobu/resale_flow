@@ -78,7 +78,7 @@ RSpec.describe "/item_kinds", type: :request do
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
         post item_category_item_kinds_url(category), params: { item_kind: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -86,14 +86,15 @@ RSpec.describe "/item_kinds", type: :request do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        { name: '更新種別', order_num: 2, note: '更新備考' }
       }
 
       it "updates the requested item_kind" do
         item_kind = ItemKind.create! valid_attributes
         patch item_category_item_kind_url(category, item_kind), params: { item_kind: new_attributes }
         item_kind.reload
-        skip("Add assertions for updated state")
+        expect(item_kind.name).to eq('更新種別')
+        expect(item_kind.order_num).to eq(2)
       end
 
       it "redirects to the item_kind" do
@@ -108,7 +109,7 @@ RSpec.describe "/item_kinds", type: :request do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
         item_kind = ItemKind.create! valid_attributes
         patch item_category_item_kind_url(category, item_kind), params: { item_kind: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

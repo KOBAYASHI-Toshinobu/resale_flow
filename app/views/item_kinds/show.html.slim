@@ -32,6 +32,18 @@ content_for :title, "商品種別詳細"
         dt.text-sm.font-medium.text-gray-500 備考
         dd.mt-1.text-sm.text-gray-900.max-w-prose.truncate= @item_kind.note
 
+  .mt-8
+    .sm:flex.sm:items-center
+      .sm:flex-auto
+        h2.text-lg.font-semibold.leading-6.text-gray-900 商品属性定義
+        p.mt-1.text-sm.text-gray-700 この商品種別の追加属性を管理します。
+      .mt-4.sm:ml-16.sm:mt-0.sm:flex-none
+        - if @item_kind.item_attribute_definition.present?
+          = link_to "詳細を見る", item_category_item_kind_item_attribute_definition_path(@item_kind.item_category, @item_kind), class: "inline-block rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-500 mr-2"
+          = link_to "編集", edit_item_category_item_kind_item_attribute_definition_path(@item_kind.item_category, @item_kind), class: "inline-block rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+        - else
+          = link_to "新規作成", new_item_category_item_kind_item_attribute_definition_path(@item_kind.item_category, @item_kind), class: "inline-block rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+
   .mt-6
     = link_to "一覧に戻る", item_category_item_kinds_path(@item_kind.item_category), class: "inline-block rounded-md px-3 py-2 bg-gray-100 hover:bg-gray-50 text-sm font-medium mr-2"
     = button_to "削除", item_category_item_kind_path(@item_kind.item_category, @item_kind), method: :delete, data: { turbo_confirm: "本当に削除しますか？" }, class: "inline-block rounded-md px-3 py-2 bg-red-600 text-white hover:bg-red-500 text-sm font-medium"

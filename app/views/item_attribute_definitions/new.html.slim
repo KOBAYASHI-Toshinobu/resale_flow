@@ -1,0 +1,14 @@
+- content_for :title, "新規商品属性定義"
+
+.w-full.px-4.sm:px-6.lg:px-8.py-8
+  .sm:flex.sm:items-center
+    .sm:flex-auto
+      h1.text-2xl.font-semibold.leading-6.text-gray-900 新規商品属性定義
+      p.mt-2.text-sm.text-gray-700 #{@item_kind.name} の追加属性を定義します。
+
+  .mt-6
+    .md:w-2/3.w-full
+      = render "form", item_attribute_definition: @item_attribute_definition
+
+  .mt-6
+    = link_to "戻る", item_category_item_kind_path(@item_category, @item_kind), class: "inline-block rounded-md px-3 py-2 bg-gray-100 hover:bg-gray-50 text-sm font-medium"

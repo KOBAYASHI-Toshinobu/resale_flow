@@ -13,16 +13,16 @@ require 'rails_helper'
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe "/item_categories", type: :request do
-  
+
   # This should return the minimal set of attributes required to create a valid
   # ItemCategory. As you add validations to ItemCategory, be sure to
   # adjust the attributes here as well.
   let(:valid_attributes) {
-    skip("Add a hash of attributes valid for your model")
+    { name: 'テストカテゴリ', order_num: 1, note: 'テスト備考' }
   }
 
   let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
+    { name: '', order_num: nil }
   }
 
   describe "GET /index" do
@@ -79,7 +79,7 @@ RSpec.describe "/item_categories", type: :request do
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
         post item_categories_url, params: { item_category: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -87,14 +87,15 @@ RSpec.describe "/item_categories", type: :request do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        { name: '更新カテゴリ', order_num: 2, note: '更新備考' }
       }
 
       it "updates the requested item_category" do
         item_category = ItemCategory.create! valid_attributes
         patch item_category_url(item_category), params: { item_category: new_attributes }
         item_category.reload
-        skip("Add assertions for updated state")
+        expect(item_category.name).to eq('更新カテゴリ')
+        expect(item_category.order_num).to eq(2)
       end
 
       it "redirects to the item_category" do
@@ -109,17 +110,19 @@ RSpec.describe "/item_categories", type: :request do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
         item_category = ItemCategory.create! valid_attributes
         patch item_category_url(item_category), params: { item_category: invalid_attributes }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
 
   describe "DELETE /destroy" do
-    it "destroys the requested item_category" do
+    it "soft deletes the requested item_category" do
       item_category = ItemCategory.create! valid_attributes
       expect {
         delete item_category_url(item_category)
-      }.to change(ItemCategory, :count).by(-1)
+      }.to change(ItemCategory, :count).by(0)
+      item_category.reload
+      expect(item_category.deleted_at).not_to be_nil
     end
 
     it "redirects to the item_categories list" do

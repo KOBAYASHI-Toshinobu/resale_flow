@@ -1,7 +1,13 @@
 Rails.application.routes.draw do
   resources :item_categories do
-    resources :item_kinds
+    resources :item_kinds do
+      resource :item_attribute_definition, only: [:show, :edit, :update, :destroy]
+    end
   end
+
+  # resources :item_kinds, only: [] do
+  #   resource :item_attribute_definition, only: [:show, :new, :create, :edit, :update, :destroy]
+  # end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

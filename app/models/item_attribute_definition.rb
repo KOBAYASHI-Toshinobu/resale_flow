@@ -9,13 +9,9 @@ class ItemAttributeDefinition < ApplicationRecord
   # Validations
   validates :item_kind_id, uniqueness: true
 
-  VALID_PROPERTY_TYPES = %w[string select integer boolean].freeze
+  VALID_PROPERTY_TYPES = %w[string select integer multiple boolean].freeze
 
   validate :validate_properties_format
-
-  def soft_delete
-    update(deleted_at: Time.current)
-  end
 
   private
 

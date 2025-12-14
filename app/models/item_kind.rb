@@ -4,6 +4,9 @@ class ItemKind < ApplicationRecord
   has_one :item_attribute_definition, dependent: :destroy
   has_many :items, dependent: :destroy
 
+  # Callbacks
+  after_create :create_item_attribute_definition
+
   # Scopes
   scope :active, -> { where(deleted_at: nil) }
 

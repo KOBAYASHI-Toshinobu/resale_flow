@@ -1,0 +1,36 @@
+. data-controller="item-attribute-definitions--form"
+  = form_with model: @item_attribute_definition, url: (@item_attribute_definition.new_record? ? item_category_item_kind_item_attribute_definition_path(@item_category, @item_kind) : item_category_item_kind_item_attribute_definition_path(@item_category, @item_kind)), method: (@item_attribute_definition.new_record? ? :post : :patch), class: "contents" do |form|
+    - if @item_attribute_definition.errors.any?
+      #error_explanation.bg-red-50.text-red-500.px-3.py-2.font-medium.rounded-md.mt-3.mb-6
+        h2= "#{pluralize(@item_attribute_definition.errors.count, "error")} prohibited this definition from being saved:"
+        ul.list-disc.ml-6
+          - @item_attribute_definition.errors.full_messages.each do |message|
+            li= message
+
+    .mb-6
+      h3.text-lg.font-medium.text-gray-900 属性リスト
+      p.text-sm.text-gray-500 商品登録時に入力する追加属性を定義します。
+
+    #properties-container.space-y-4
+      - (@item_attribute_definition.properties || []).each do |prop|
+        - prop = prop.with_indifferent_access
+        = render partial: "property_fields", locals: { prop: prop }
+
+    .mt-4
+      / 項目追加ボタン
+      button#add-property-btn.inline-flex.items-center.px-4.py-2.border.border-transparent.text-sm.font-medium.rounded-md.text-indigo-700.bg-indigo-100.hover:bg-indigo-200[
+        type="button"
+        data-action="click->item-attribute-definitions--form#handleAddTemplate"]
+
+        svg.h-5.w-5.mr-2 viewBox="0 0 20 20" fill="currentColor"
+          path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"
+        | 項目を追加
+
+    .mt-8.border-t.border-gray-200.pt-5
+      .flex.justify-end
+        = link_to "キャンセル", item_category_item_kind_path(@item_category, @item_kind), class: "bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mr-3"
+        = form.submit "保存する", class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer"
+
+  / 属性追加用テンプレート
+  template#property-template data-item-attribute-definitions--form-target="template"
+    = render partial: "property_fields", locals: { prop: {} }
