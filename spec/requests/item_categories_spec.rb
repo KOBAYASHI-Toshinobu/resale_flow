@@ -28,7 +28,7 @@ RSpec.describe "/item_categories", type: :request do
   describe "GET /index" do
     it "renders a successful response" do
       ItemCategory.create! valid_attributes
-      get item_categories_url
+      get item_categories_url, headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -36,14 +36,14 @@ RSpec.describe "/item_categories", type: :request do
   describe "GET /show" do
     it "renders a successful response" do
       item_category = ItemCategory.create! valid_attributes
-      get item_category_url(item_category)
+      get item_category_url(item_category), headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "renders a successful response" do
-      get new_item_category_url
+      get new_item_category_url, headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -51,7 +51,7 @@ RSpec.describe "/item_categories", type: :request do
   describe "GET /edit" do
     it "renders a successful response" do
       item_category = ItemCategory.create! valid_attributes
-      get edit_item_category_url(item_category)
+      get edit_item_category_url(item_category), headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -73,12 +73,12 @@ RSpec.describe "/item_categories", type: :request do
     context "with invalid parameters" do
       it "does not create a new ItemCategory" do
         expect {
-          post item_categories_url, params: { item_category: invalid_attributes }
+          post item_categories_url, params: { item_category: invalid_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         }.to change(ItemCategory, :count).by(0)
       end
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
-        post item_categories_url, params: { item_category: invalid_attributes }
+        post item_categories_url, params: { item_category: invalid_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -92,7 +92,7 @@ RSpec.describe "/item_categories", type: :request do
 
       it "updates the requested item_category" do
         item_category = ItemCategory.create! valid_attributes
-        patch item_category_url(item_category), params: { item_category: new_attributes }
+        patch item_category_url(item_category), params: { item_category: new_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         item_category.reload
         expect(item_category.name).to eq('更新カテゴリ')
         expect(item_category.order_num).to eq(2)
@@ -100,7 +100,7 @@ RSpec.describe "/item_categories", type: :request do
 
       it "redirects to the item_category" do
         item_category = ItemCategory.create! valid_attributes
-        patch item_category_url(item_category), params: { item_category: new_attributes }
+        patch item_category_url(item_category), params: { item_category: new_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         item_category.reload
         expect(response).to redirect_to(item_category_url(item_category))
       end
@@ -109,7 +109,7 @@ RSpec.describe "/item_categories", type: :request do
     context "with invalid parameters" do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
         item_category = ItemCategory.create! valid_attributes
-        patch item_category_url(item_category), params: { item_category: invalid_attributes }
+        patch item_category_url(item_category), params: { item_category: invalid_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -119,7 +119,7 @@ RSpec.describe "/item_categories", type: :request do
     it "soft deletes the requested item_category" do
       item_category = ItemCategory.create! valid_attributes
       expect {
-        delete item_category_url(item_category)
+        delete item_category_url(item_category), headers: { 'X-Subdomain' => tenant.subdomain }
       }.to change(ItemCategory, :count).by(0)
       item_category.reload
       expect(item_category.deleted_at).not_to be_nil
@@ -127,7 +127,7 @@ RSpec.describe "/item_categories", type: :request do
 
     it "redirects to the item_categories list" do
       item_category = ItemCategory.create! valid_attributes
-      delete item_category_url(item_category)
+      delete item_category_url(item_category), headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to redirect_to(item_categories_url)
     end
   end

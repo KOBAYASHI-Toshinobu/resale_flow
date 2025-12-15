@@ -10,4 +10,14 @@ class Tenant < ApplicationRecord
   validates :name, presence: true, uniqueness: true
   validates :subdomain, presence: true, uniqueness: true
   validates :external_id, presence: true, uniqueness: true
+
+  scope :active, -> { where(deleted_at: nil) }
+
+  def active?
+    deleted_at.nil?
+  end
+
+  def soft_delete
+    update(deleted_at: Time.current)
+  end
 end

@@ -3,6 +3,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :set_current_tenant
+  before_action :require_tenant
 
   private
 
@@ -18,5 +19,11 @@ class ApplicationController < ActionController::Base
     #   # Fall back to tenant_id if provided
     #   Current.tenant = Tenant.find_by(id: tenant_id)
     end
+  end
+
+  def require_tenant
+    return if Current.tenant&.active?
+
+    render plain: "Tenant not found", status: :not_found
   end
 end

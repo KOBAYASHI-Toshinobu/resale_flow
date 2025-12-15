@@ -75,10 +75,13 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_030105) do
 
   create_table "tenants", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "external_id"
+    t.datetime "deleted_at"
+    t.string "external_id", null: false
     t.string "name", null: false
-    t.string "subdomain"
+    t.string "subdomain", null: false
     t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "index_tenants_on_deleted_at"
+    t.index ["external_id"], name: "index_tenants_on_external_id", unique: true
     t.index ["name"], name: "index_tenants_on_name", unique: true
     t.index ["subdomain"], name: "index_tenants_on_subdomain", unique: true
   end

@@ -41,7 +41,8 @@ RSpec.describe "/item_attribute_definitions", type: :request do
       definition = item_kind.item_attribute_definition.tap { |definition| definition.update!(
         properties: [{ name: '色', type: 'string' }]
       )}
-      get edit_item_category_item_kind_item_attribute_definition_url(category, item_kind)
+      get edit_item_category_item_kind_item_attribute_definition_url(category, item_kind),
+          headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -65,7 +66,8 @@ RSpec.describe "/item_attribute_definitions", type: :request do
 
       it "updates the requested item_attribute_definition" do
         patch item_category_item_kind_item_attribute_definition_url(category, item_kind),
-              params: { item_attribute_definition: new_attributes }
+              params: { item_attribute_definition: new_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         definition.reload
         expect(definition.properties.length).to eq(2)
         expect(definition.properties.first['name']).to eq('色')
@@ -75,7 +77,8 @@ RSpec.describe "/item_attribute_definitions", type: :request do
 
       it "redirects to the item_attribute_definition" do
         patch item_category_item_kind_item_attribute_definition_url(category, item_kind),
-              params: { item_attribute_definition: new_attributes }
+              params: { item_attribute_definition: new_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to redirect_to(item_category_item_kind_item_attribute_definition_url(category, item_kind))
       end
     end
@@ -83,7 +86,8 @@ RSpec.describe "/item_attribute_definitions", type: :request do
     context "with invalid parameters" do
       it "renders a response with 422 status" do
         patch item_category_item_kind_item_attribute_definition_url(category, item_kind),
-              params: { item_attribute_definition: invalid_attributes }
+              params: { item_attribute_definition: invalid_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -98,12 +102,14 @@ RSpec.describe "/item_attribute_definitions", type: :request do
 
     it "destroys the requested item_attribute_definition" do
       expect {
-        delete item_category_item_kind_item_attribute_definition_url(category, item_kind)
+        delete item_category_item_kind_item_attribute_definition_url(category, item_kind),
+               headers: { 'X-Subdomain' => tenant.subdomain }
       }.to change(ItemAttributeDefinition, :count).by(-1)
     end
 
     it "redirects to the item_kind" do
-      delete item_category_item_kind_item_attribute_definition_url(category, item_kind)
+      delete item_category_item_kind_item_attribute_definition_url(category, item_kind),
+             headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to redirect_to(item_category_item_kind_url(category, item_kind))
     end
   end

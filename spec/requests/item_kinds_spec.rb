@@ -28,7 +28,8 @@ RSpec.describe "/item_kinds", type: :request do
   describe "GET /index" do
     it "renders a successful response" do
       ItemKind.create! valid_attributes
-      get item_category_item_kinds_url(category)
+      get item_category_item_kinds_url(category),
+          headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -36,14 +37,16 @@ RSpec.describe "/item_kinds", type: :request do
   describe "GET /show" do
     it "renders a successful response" do
       item_kind = ItemKind.create! valid_attributes
-      get item_category_item_kind_url(category, item_kind)
+      get item_category_item_kind_url(category, item_kind),
+          headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "renders a successful response" do
-      get new_item_category_item_kind_url(category)
+      get new_item_category_item_kind_url(category),
+          headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -51,7 +54,8 @@ RSpec.describe "/item_kinds", type: :request do
   describe "GET /edit" do
     it "renders a successful response" do
       item_kind = ItemKind.create! valid_attributes
-      get edit_item_category_item_kind_url(category, item_kind)
+      get edit_item_category_item_kind_url(category, item_kind),
+          headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to be_successful
     end
   end
@@ -60,12 +64,16 @@ RSpec.describe "/item_kinds", type: :request do
     context "with valid parameters" do
       it "creates a new ItemKind" do
         expect {
-          post item_category_item_kinds_url(category), params: { item_kind: valid_attributes }, headers: { 'X-Subdomain' => tenant.subdomain }
+          post item_category_item_kinds_url(category),
+               params: { item_kind: valid_attributes },
+               headers: { 'X-Subdomain' => tenant.subdomain }
         }.to change(ItemKind, :count).by(1)
       end
 
       it "redirects to the created item_kind" do
-        post item_category_item_kinds_url(category), params: { item_kind: valid_attributes}, headers: { 'X-Subdomain' => tenant.subdomain }
+        post item_category_item_kinds_url(category),
+             params: { item_kind: valid_attributes},
+             headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to redirect_to(item_category_item_kind_url(category, ItemKind.last))
       end
     end
@@ -73,12 +81,16 @@ RSpec.describe "/item_kinds", type: :request do
     context "with invalid parameters" do
       it "does not create a new ItemKind" do
         expect {
-          post item_category_item_kinds_url(category), params: { item_kind: invalid_attributes }
+          post item_category_item_kinds_url(category),
+               params: { item_kind: invalid_attributes },
+               headers: { 'X-Subdomain' => tenant.subdomain }
         }.to change(ItemKind, :count).by(0)
       end
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
-        post item_category_item_kinds_url(category), params: { item_kind: invalid_attributes }
+        post item_category_item_kinds_url(category),
+             params: { item_kind: invalid_attributes },
+             headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -92,7 +104,9 @@ RSpec.describe "/item_kinds", type: :request do
 
       it "updates the requested item_kind" do
         item_kind = ItemKind.create! valid_attributes
-        patch item_category_item_kind_url(category, item_kind), params: { item_kind: new_attributes }
+        patch item_category_item_kind_url(category, item_kind),
+              params: { item_kind: new_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         item_kind.reload
         expect(item_kind.name).to eq('更新種別')
         expect(item_kind.order_num).to eq(2)
@@ -100,7 +114,9 @@ RSpec.describe "/item_kinds", type: :request do
 
       it "redirects to the item_kind" do
         item_kind = ItemKind.create! valid_attributes
-        patch item_category_item_kind_url(category, item_kind), params: { item_kind: new_attributes }
+        patch item_category_item_kind_url(category, item_kind),
+              params: { item_kind: new_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         item_kind.reload
         expect(response).to redirect_to(item_category_item_kind_url(category, item_kind))
       end
@@ -109,7 +125,9 @@ RSpec.describe "/item_kinds", type: :request do
     context "with invalid parameters" do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
         item_kind = ItemKind.create! valid_attributes
-        patch item_category_item_kind_url(category, item_kind), params: { item_kind: invalid_attributes }
+        patch item_category_item_kind_url(category, item_kind),
+              params: { item_kind: invalid_attributes },
+              headers: { 'X-Subdomain' => tenant.subdomain }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -119,7 +137,8 @@ RSpec.describe "/item_kinds", type: :request do
     it "destroys the requested item_kind" do
       item_kind = ItemKind.create! valid_attributes
       expect {
-        delete item_category_item_kind_url(category, item_kind)
+        delete item_category_item_kind_url(category, item_kind),
+               headers: { 'X-Subdomain' => tenant.subdomain }
       }.to change(ItemKind, :count).by(0)
       item_kind.reload
       expect(item_kind.deleted_at).not_to be_nil
@@ -127,7 +146,8 @@ RSpec.describe "/item_kinds", type: :request do
 
     it "redirects to the item_kinds list" do
       item_kind = ItemKind.create! valid_attributes
-      delete item_category_item_kind_url(category, item_kind)
+      delete item_category_item_kind_url(category, item_kind),
+             headers: { 'X-Subdomain' => tenant.subdomain }
       expect(response).to redirect_to(item_category_item_kinds_url(category))
     end
   end
